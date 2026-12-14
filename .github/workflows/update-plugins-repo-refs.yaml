@@ -839,7 +839,7 @@ jobs:
       # plugins-list.yaml. The drift resolver in the update job then
       # decides whether the pointer needs a refresh.
       - name: 'Synthesize scoped workspaces without published candidates'
-        uses: redhat-developer/rhdh-plugin-export-utils/lock-drift@main
+        uses: polasudo/rhdh-plugin-export-utils/lock-drift@lock-drift-test-2
         with:
           mode: synthesize
           lock-drift-only: ${{ inputs.lock-drift-only }}
@@ -1272,7 +1272,7 @@ jobs:
       # drift-driven PRs.
       - name: Resolve lock drift
         id: resolve-lock-drift
-        uses: redhat-developer/rhdh-plugin-export-utils/lock-drift@main
+        uses: polasudo/rhdh-plugin-export-utils/lock-drift@lock-drift-test-2
         with:
           workspace-json: ${{ steps.get-workspace-json.outputs.workspace }}
           selected-commit: ${{ steps.get-workspace-commit-id.outputs.workspace-commit }}
